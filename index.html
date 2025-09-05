@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GENSAFE — Disaster Preparedness</title>
+  <meta name="description" content="GENSAFE: Learn, practice and prepare for disasters — modules, drills, chatbot, resources and emergency support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ded4e641; /* very dark */
+      --card:#599ae3;
+      --muted:#9aa5a6;
+      --accent1:#f97316; /* orange */
+      --accent2:#dc2626; /* red */
+      --accent3:#10b981; /* green */
+      --glass: rgba(253, 162, 162, 0.952);
+      --radius:14px;
+      --fw-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:var(--fw-sans);
+      background: radial-gradient(800px 400px at 10% 10%, rgba(217,70,46,0.06), transparent),
+                  radial-gradient(700px 300px at 90% 90%, rgba(245,158,11,0.04), transparent),
+                  var(--bg);
+      color:#131313;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      overflow-x:hidden;
+      padding-top:80px;
+    }
+
+    header{
+      position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter:blur(6px);z-index:60;border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent1),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#081018;box-shadow:0 6px 20px rgba(217,70,46,0.12);}
+    .brand h1{margin:0;font-size:18px;font-family:'Montserrat', sans-serif;letter-spacing:0.6px}
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+    .nav-links a:hover{color:#ff9d00;background:rgb(245, 110, 110)}
+
+    .login-icons{display:flex;gap:8px;align-items:center}
+    .role-btn{background:var(--glass);border:1px solid rgba(223, 141, 141, 0.932);padding:8px 10px;border-radius:10px;display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13px}
+    .role-btn svg{width:18px;height:18px;opacity:0.9}
+
+    /* ---------- Hero ---------- */
+    .hero{max-width:1200px;margin:36px auto 20px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:0 20px}
+    .hero-card{background:linear-gradient(180deg, rgba(244, 143, 143, 0.952), transparent);padding:36px;border-radius:18px;box-shadow:0 10px 30px rgba(24, 42, 123, 0.6)}
+    .hero h2{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#081018}
+    .btn-ghost{background:transparent;border:1px solid rgba(199, 90, 90, 0.717);color:var(--muted)}
+
+    /* right column card */
+    .stats{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(226, 205, 205, 0.012), transparent);}
+    .stat{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .stat strong{font-size:20px}
+    .emergency{background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;color:#081018}
+
+    /* ---------- Modules ---------- */
+    .modules{max-width:1200px;margin:26px auto;padding:0 20px}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(231, 250, 123, 0.906);overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1);}
+    .card:hover{transform:translateY(-8px)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .card h3{margin:0 0 8px}
+    .card p{color:var(--muted);margin:0 0 12px;font-size:14px}
+    .card .links{display:flex;gap:8px}
+    .pill{padding:8px 10px;border-radius:999px;background:rgba(240, 255, 172, 0.916);font-size:13px}
+
+    /* video and newspaper area */
+    .resources{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px}
+    .news-list{display:flex;flex-direction:column;gap:12px}
+    .news{display:flex;gap:12px;align-items:center;background:rgba(181, 229, 245, 0.521);padding:10px;border-radius:10px}
+    .news img{width:90px;height:60px;object-fit:cover;border-radius:6px}
+    .news a{color:#e6d2d2;text-decoration:none;font-weight:600}
+    .news p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Virtual drill & chatbot */
+    .interactive{max-width:1200px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px}
+    .drill-controls{display:flex;gap:10px;align-items:center}
+    .chatbot .messages{height:260px;overflow:auto;padding:10px;border-radius:8px;background:rgba(0,0,0,0.2);margin-bottom:10px}
+    .msg{margin-bottom:8px;padding:8px;border-radius:8px}
+    .msg.user{background:rgba(238, 245, 108, 0.03);text-align:right}
+    .msg.bot{background:rgba(255,255,255,0.02)}
+
+    /* footer */
+    footer{margin-top:40px;padding:36px 20px;background:linear-gradient(180deg, rgba(0,0,0,0.3), transparent);border-top:1px solid rgba(255,255,255,0.02)}
+    .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .danger-list li{margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* animations and scroll reveal */
+    .fade-in{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .in-view{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:16px}
+      .resources{grid-template-columns:1fr}
+      .interactive{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      .cards{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hero{padding:12px}
+      header{padding:0 12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GS</div>
+      <div>
+        <h1>GENSAFE</h1>
+        <div class="small">Disaster preparedness for schools & families</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-links">
+        <a href="#modules">Modules</a>
+        <a href="#drill">Virtual Drill</a>
+        <a href="#chat">Chatbot</a>
+        <a href="#resources">Resources</a>
+      </div>
+      <div class="login-icons">
+        <div class="role-btn" onclick="openLogin('student')">🎓 Student</div>
+        <div class="role-btn" onclick="openLogin('parent')">👨‍👩‍👧 Parent</div>
+        <div class="role-btn" onclick="openLogin('teacher')">🧑‍🏫 Teacher</div>
+        <div class="role-btn" onclick="openLogin('admin')">⚙ Admin</div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card fade-in">
+        <h2>Be ready. Stay safe. Save lives.</h2>
+        <p>GENSAFE helps schools, parents and teachers learn about disasters, run virtual drills, and react quickly when danger strikes. Interactive modules, news, and a predictive chatbot make readiness simple.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="location.href='#modules'">Explore Modules</button>
+          <button class="btn btn-ghost" onclick="location.href='#drill'">Start a Drill</button>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="display:flex;flex-direction:column">
+            <span class="small">Registered Teachers</span>
+            <strong id="teachersCount">0</strong>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <span class="small">Registered Parents</span>
+            <strong id="parentsCount">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stats fade-in">
+        <div class="emergency">
+          <div>
+            <div class="small">Emergency Call</div>
+            <div style="font-weight:900;font-size:18px">+91 112 233 4455</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Disaster Risk</div>
+            <div id="riskBadge" style="font-weight:700">LOW</div>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <div class="stat"><span>Modules</span><strong>12</strong></div>
+          <div class="stat"><span>Drills this month</span><strong id="drills">0</strong></div>
+          <div class="stat"><span>Active users</span><strong id="activeUsers">0</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Modules -->
+    <section id="modules" class="modules fade-in">
+      <div class="section-title">
+        <h3>How to overcome disasters — Modules</h3>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <img src="https://i.pinimg.com/originals/8b/4b/fd/8b4bfd1c2c48b6095cecd6f0c4974f2f.jpg" alt="earthquake">
+          <h3>Earthquake Safety</h3>
+          <p>What to do during and after an earthquake — drop, cover and hold. Evacuation maps and safe zones.</p>
+          <div class="links">
+            <a class="pill" href="https://www.hindustantimes.com/world-news/another-strong-earthquake-hits-afghanistan-after-2-200-killed-in-disaster-101757051481620.html">Read more</a>
+            <a class="pill" href="https://www.youtube.com/shorts/-HygNvoLG6E" target="_blank">Watch</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://www.washingtonpost.com/resizer/g6qrtMHTZ6exloEIC7vT0fvEry8=/arc-anglerfish-washpost-prod-washpost/public/BX2IH7HQOYI6ZLAWR67XDFGNPA.jpg" alt="flood">
+          <h3>Flood Preparedness</h3>
+          <p>How to prepare a flood-kit, safe evacuation routes and keeping children calm during floods.</p>
+          <div class="links">
+            <a class="pill" href="#">Read more</a>
+            <a class="pill" href="https://www.youtube.com/watch?v=FzK3tq9b6Qw" target="_blank">Watch</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="fire">
+          <h3>Fire & Evacuation</h3>
+          <p>Fire extinguisher basics, escape plans and building a family communication plan.</p>
+          <div class="links">
+            <a class="pill" href="#">Read more</a>
+            <a class="pill" href="https://www.youtube.com/watch?v=1aZ7GJQw4cM" target="_blank">Watch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="resources">
+        <div>
+          <h4>Videos & Guides</h4>
+          <div style="margin-top:10px;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px">
+            <iframe width="100%" height="260" src="https://www.youtube.com/embed/1aZ7GJQw4cM" title="Safety video" frameborder="0" allowfullscreen style="border-radius:8px"></iframe>
+          </div>
+        </div>
+
+        <aside>
+          <h4>Newspaper & Reports</h4>
+          <div class="news-list">
+            <div class="news">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="news1">
+              <div>
+                <a href="https://www.nytimes.com/" target="_blank">Local school leads evacuation drill</a>
+                <p class="small">Aug 20, 2025 • Article showing successful drill and community response.</p>
+              </div>
+            </div>
+
+            <div class="news">
+              <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="news2">
+              <div>
+                <a href="https://www.bbc.com/" target="_blank">Flood warnings: schools on alert</a>
+                <p class="small">Jul 18, 2025 • Community preparedness reduced damage by 40%.</p>
+              </div>
+            </div>
+
+            <div style="font-size:13px;color:var(--muted);">More reports available in full resources.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Virtual Drill and Chatbot -->
+    <section id="drill" class="interactive fade-in">
+      <div class="panel">
+        <h3>Virtual Drill</h3>
+        <p class="small">Simulate an evacuation — follow the prompts and track response time.</p>
+        <div style="margin-top:12px">
+          <div class="drill-controls">
+            <button class="btn btn-primary" id="startDrill">Start Drill</button>
+            <button class="btn btn-ghost" id="stopDrill">Stop</button>
+            <div style="margin-left:auto;text-align:right">
+              <div class="small">Last drill time</div>
+              <strong id="lastDrill">—</strong>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px">
+            <div style="height:12px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden">
+              <div id="drillBar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));transition:width .4s"></div>
+            </div>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Progress: <span id="drillPct">0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel chatbot" id="chat">
+        <h3>Risk Predictor (Chatbot)</h3>
+        <div class="small">Enter local weather & observations and get an estimated risk.</div>
+        <div class="messages" id="chatMessages"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input id="weatherInput" placeholder="e.g. heavy rain, rising river levels" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+          <button class="btn btn-primary" id="sendChat">Predict</button>
+        </div>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">Tip: include temperature, wind speeds or local observations.</div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>About GENSAFE</h4>
+        <p class="small">GENSAFE is an educational platform that helps students, parents and teachers prepare for natural and man-made disasters with practical modules, drills and community resources.</p>
+        <p class="small">Emergency Number: <strong>+91 112 233 4455</strong></p>
+      </div>
+      <div>
+        <h4>Why disasters are dangerous (quick points)</h4>
+        <ul class="danger-list small">
+          <li>Immediate threat to life from collapse, flooding or fire.</li>
+          <li>Disruption of medical services and critical infrastructure.</li>
+          <li>Long-term displacement and loss of homes.</li>
+          <li>Psychological trauma and community stress.</li>
+          <li>Economic impacts on families and schools.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1200px;margin:18px auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px">
+      <div class="small">© GENSAFE 2025 — Preparedness saves lives.</div>
+      <div class="small">Built with ❤ — Contact: info@gensafe.org</div>
+    </div>
+  </footer>
+
+  <!-- login modal -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:200">
+    <div style="width:380px;background:var(--card);padding:18px;border-radius:12px">
+      <h3 id="modalTitle">Login</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <input id="userEmail" placeholder="Email" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+        <input id="userPass" placeholder="Password" type="password" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="submitLogin()">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple scroll reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view') })
+    }, {threshold:0.12});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    // counters
+    function animateCount(id, to, ms=1200){
+      const el = document.getElementById(id);
+      let start=0; const step=Math.ceil(to/(ms/30));
+      const timer=setInterval(()=>{ start+=step; if(start>=to){ start=to; clearInterval(timer)} el.textContent=start },30)
+    }
+    // sample numbers
+    animateCount('teachersCount', 842);
+    animateCount('parentsCount', 1264);
+    animateCount('drills', 18);
+    animateCount('activeUsers', 2106);
+
+    // Login modal
+    function openLogin(role){
+      document.getElementById('modal').style.display='flex';
+      document.getElementById('modalTitle').textContent = 'Login — '+ role[0].toUpperCase()+role.slice(1);
+    }
+    function closeModal(){ document.getElementById('modal').style.display='none' }
+    function submitLogin(){
+      alert('This demo page does not perform real authentication.');
+      closeModal();
+    }
+
+    // Virtual drill
+    let drillInterval=null; let pct=0;
+    document.getElementById('startDrill').addEventListener('click', ()=>{
+      if(drillInterval) return;
+      pct=0; document.getElementById('drillBar').style.width='0%'; document.getElementById('drillPct').textContent='0%';
+      drillInterval=setInterval(()=>{
+        pct+=Math.random()*12; if(pct>=100){ pct=100; clearInterval(drillInterval); drillInterval=null; document.getElementById('lastDrill').textContent=new Date().toLocaleString() }
+        document.getElementById('drillBar').style.width = pct+'%'; document.getElementById('drillPct').textContent=Math.floor(pct)+'%';
+      },500)
+    })
+    document.getElementById('stopDrill').addEventListener('click', ()=>{ if(drillInterval){ clearInterval(drillInterval); drillInterval=null } })
+
+    // Chatbot / risk predictor
+    const chat = document.getElementById('chatMessages');
+    function addMsg(text, who='bot'){
+      const div=document.createElement('div'); div.className='msg '+who; div.textContent=text; chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
+    }
+    document.getElementById('sendChat').addEventListener('click', ()=>{
+      const t = document.getElementById('weatherInput').value.trim(); if(!t) return; addMsg(t,'user'); document.getElementById('weatherInput').value='';
+      // simple heuristic predictor
+      setTimeout(()=>{
+        const text = t.toLowerCase();
+        let risk='LOW';
+        let reason='Normal conditions reported.';
+        if(/(heavy|torrential|rising|surge|overflow|waters|storm|cyclone|hurricane|tornado|gust|flood)/i.test(text)){
+          risk='HIGH'; reason='Severe weather indicators detected: prepare evacuation and emergency kit.'
+        } else if(/(moderate|windy|rain|showers|hot|heat)/i.test(text)){
+          risk='MEDIUM'; reason='Conditions may escalate — monitor updates and keep supplies ready.'
+        }
+        addMsg('Risk level: '+risk+' — '+reason,'bot');
+        document.getElementById('riskBadge').textContent=risk;
+        // color badge
+        const badge = document.getElementById('riskBadge');
+        if(risk==='HIGH') badge.style.color='#220802';
+        if(risk==='MEDIUM') badge.style.color='#081018';
+        if(risk==='LOW') badge.style.color='#081018';
+      },700)
+    })
+
+    // small accessibility: enter key for chat
+    document.getElementById('weatherInput').addEventListener('keypress', (e)=>{ if(e.key==='Enter') document.getElementById('sendChat').click() })
+
+    // reveal sample newspaper links (these are placeholders)
+
+  </script>
+</body>
+</html>
